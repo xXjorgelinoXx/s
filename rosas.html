@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores Amarillas para Ti</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+    }
+
+    .mensaje {
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(4px);
+    }
+
+    .mensaje p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .mensaje .pequeno {
+      display: block;
+      margin-top: 30px;
+      font-size: 0.8rem;
+      color: #ccc;
+      font-style: italic;
+    }
+
+    .planta {
+      position: relative;
+      width: 600px;
+      height: 400px;
+      margin: 0 auto;
+    }
+
+    .contenedor-flor {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .izquierda {
+      left: 0;
+      bottom: 150px;
+    }
+
+    .centro {
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 150px;
+    }
+
+    .derecha {
+      right: 0;
+      bottom: 150px;
+    }
+
+    .flor {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      animation: latido 3s infinite ease-in-out;
+    }
+
+    .petalo {
+      width: 90px;
+      height: 130px;
+      background: radial-gradient(circle at top, #ffeb3b, #fbc02d);
+      border-radius: 60% 60% 60% 60%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center bottom;
+      box-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+    }
+
+    .petalo:nth-child(1) { transform: translate(-50%, -100%) rotate(0deg); }
+    .petalo:nth-child(2) { transform: translate(-50%, -100%) rotate(60deg); }
+    .petalo:nth-child(3) { transform: translate(-50%, -100%) rotate(120deg); }
+    .petalo:nth-child(4) { transform: translate(-50%, -100%) rotate(180deg); }
+    .petalo:nth-child(5) { transform: translate(-50%, -100%) rotate(240deg); }
+    .petalo:nth-child(6) { transform: translate(-50%, -100%) rotate(300deg); }
+
+    .centro {
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle, #ff9800, #e65100);
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 25px rgba(255, 152, 0, 0.8);
+      z-index: 1;
+    }
+
+    .tallo-recto {
+      width: 10px;
+      height: 150px;
+      background: linear-gradient(to bottom, #66bb6a, #2e7d32);
+      border-radius: 5px;
+      margin-top: -20px;
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* SVG para tallos curvos */
+    svg.tallo-curvo {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    path.curvo {
+      stroke: #2e7d32;
+      stroke-width: 10;
+      fill: none;
+      filter: drop-shadow(0 0 8px rgba(76, 175, 80, 0.4));
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mensaje">
+    <p>Estas flores amarillas no solo llevan el color del sol,<br>
+    sino también el brillo que me das tú cada vez que sonríes.<br>
+    Son para ti, porque pensar en ti hace florecer todo en mí.</p>
+    <span class="pequeno">mañana culeamos 🌙💫</span>
+  </div>
+
+  <div class="planta">
+    <!-- SVG para tallos curvos -->
+    <svg class="tallo-curvo" viewBox="0 0 600 400" preserveAspectRatio="none">
+      <!-- Izquierda hacia centro -->
+      <path class="curvo" d="M 100 400 Q 180 300 300 250" />
+      <!-- Derecha hacia centro -->
+      <path class="curvo" d="M 500 400 Q 420 300 300 250" />
+    </svg>
+
+    <!-- Flor Izquierda -->
+    <div class="contenedor-flor izquierda">
+      <div class="flor">
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="centro"></div>
+      </div>
+    </div>
+
+    <!-- Flor Central -->
+    <div class="contenedor-flor centro">
+      <div class="flor">
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="centro"></div>
+      </div>
+      <div class="tallo-recto"></div>
+    </div>
+
+    <!-- Flor Derecha -->
+    <div class="contenedor-flor derecha">
+      <div class="flor">
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="petalo"></div>
+        <div class="centro"></div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
